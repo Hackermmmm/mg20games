@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آي بي السيرفر | MG20 Games</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .ip-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+        }
+        .ip-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.9), var(--bg-main));
+            z-index: 1;
+        }
+        .ip-container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+            padding: 100px 0;
+        }
+        .ip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .ip-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        .ip-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .ip-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+        }
+        .ip-card .ip-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            direction: ltr;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .ip-card .copy-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            width: 100%;
+            font-weight: bold;
+        }
+        .ip-card .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.5);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            font-weight: bold;
+        }
+        .back-btn:hover {
+            color: var(--primary);
+        }
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+            transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+        }
+        .toast.show {
+            bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="ip-page">
+        <div class="ip-overlay"></div>
+        <div class="ip-container">
+            <div class="section-title">
+                <h2 class="fade-in-up">آي بي <span>السيرفر</span></h2>
+                <p class="fade-in-up delay-1">اختر النسخة التي تلعب بها وانسخ الآي بي للاتصال بالسيرفر.</p>
+            </div>
+            
+            <div class="ip-grid">
+                <!-- Java Edition -->
+                <div class="ip-card reveal delay-1">
+                    <h3>Java Edition</h3>
+                    <div class="ip-text">
+                        <strong>gold.magmanode.com:25732</strong>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('gold.magmanode.com:25732', this)">
+                        <i class="fas fa-copy"></i> <span>نسخ الآي بي</span>
+                    </button>
+                </div>
+                
+                <!-- Bedrock Edition -->
+                <div class="ip-card reveal delay-2">
+                    <h3>Bedrock Edition</h3>
+                    <div class="ip-text">
+                        <strong>IP:</strong> gold.magmanode.com<br>
+                        <strong>Port:</strong> 27723
+                    </div>
+                    <button class="copy-btn" onclick="copyText('gold.magmanode.com', '27723', this)">
+                        <i class="fas fa-copy"></i> <span>نسخ الآي بي والبورت</span>
+                    </button>
+                </div>
+            </div>
+            
+            <a href="index.html" class="back-btn reveal delay-2">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+
+    <script>
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(revealEl => {
+                revealEl.classList.add('active');
+            });
+        }
+        setTimeout(reveal, 100);
+
+        function copyText(ip, portOrBtn, btnEl) {
+            let textToCopy = ip;
+            let btn = btnEl;
+            
+            if (typeof portOrBtn === 'string') {
+                textToCopy = "IP: " + ip + " | Port: " + portOrBtn;
+                btn = btnEl;
+            } else {
+                btn = portOrBtn;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+
+                const span = btn.querySelector('span');
+                const icon = btn.querySelector('i');
+                const origText = span.innerText;
+                const origIcon = icon.className;
+
+                span.innerText = 'تم النسخ!';
+                icon.className = 'fas fa-check';
+
+                setTimeout(() => {
+                    span.innerText = origText;
+                    icon.className = origIcon;
+                }, 3000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

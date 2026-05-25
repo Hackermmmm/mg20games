@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر السيرفر | MG20 Games</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Store specific styles */
+        .store-header {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.9), var(--bg-main)), url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop') center/cover;
+        }
+        .store-header h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .store-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .store-section {
+            padding: 60px 0;
+        }
+        
+        .store-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .store-tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .store-tab-btn.active, .store-tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+        }
+        
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .store-pane {
+            display: none;
+        }
+        .store-pane.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .rank-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--rank-color, var(--primary));
+        }
+        
+        .rank-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--rank-shadow, rgba(124, 58, 237, 0.2));
+            border-color: var(--rank-color, var(--primary));
+        }
+        
+        .rank-icon {
+            font-size: 3.5rem;
+            color: var(--rank-color, var(--primary));
+            margin-bottom: 20px;
+        }
+        
+        .rank-title {
+            font-size: 2rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            color: var(--rank-color, #fff);
+            margin-bottom: 10px;
+        }
+        
+        .rank-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .rank-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+        
+        .rank-features {
+            list-style: none;
+            text-align: right;
+            margin-bottom: 30px;
+            flex-grow: 1;
+            padding: 0;
+        }
+        
+        .rank-features li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .rank-features li i {
+            color: #10B981;
+        }
+        
+        .buy-btn {
+            background: transparent;
+            border: 2px solid var(--rank-color, var(--primary));
+            color: #fff;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .rank-card:hover .buy-btn {
+            background: var(--rank-color, var(--primary));
+            color: #fff;
+        }
+
+        /* Specific Rank Colors */
+        .rank-vip { --rank-color: #3B82F6; --rank-shadow: rgba(59, 130, 246, 0.3); }
+        .rank-mvp { --rank-color: #10B981; --rank-shadow: rgba(16, 185, 129, 0.3); }
+        .rank-legend { --rank-color: #F59E0B; --rank-shadow: rgba(245, 158, 11, 0.3); }
+        .rank-hero { --rank-color: #EF4444; --rank-shadow: rgba(239, 68, 68, 0.3); }
+
+        .discord-ticket-notice {
+            text-align: center;
+            margin-top: 60px;
+            background: rgba(88, 101, 242, 0.1);
+            border: 1px solid #5865F2;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        .discord-ticket-notice i {
+            font-size: 3rem;
+            color: #5865F2;
+            margin-bottom: 15px;
+        }
+        .discord-ticket-notice p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .discord-ticket-notice .btn-discord {
+            background: #5865F2;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .discord-ticket-notice .btn-discord:hover {
+            background: #4752C4;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">MG20<span>Games</span></a>
+            <nav class="nav-links">
+                <a href="index.html#home">الرئيسية</a>
+                <a href="index.html#about">عن السيرفر</a>
+                <a href="index.html#info">القوانين والأوامر</a>
+                <a href="index.html#social">التواصل</a>
+                <a href="store.html" class="btn-store active"><i class="fas fa-shopping-cart"></i> المتجر</a>
+            </nav>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Store Header -->
+    <section class="store-header">
+        <div class="container reveal">
+            <h1>متجر <span>السيرفر</span></h1>
+            <p>ادعم السيرفر واحصل على مميزات حصرية تجعل تجربتك في اللعب فريدة من نوعها!</p>
+        </div>
+    </section>
+
+    <!-- Store Content -->
+    <section class="store-section container">
+        
+        <div class="store-tabs reveal delay-1">
+            <button class="store-tab-btn active" data-target="ranks-tab">الرتب (Ranks)</button>
+            <button class="store-tab-btn" data-target="keys-tab">مفاتيح الصناديق (Keys)</button>
+            <button class="store-tab-btn" data-target="money-tab">الاقتصاد (Money)</button>
+        </div>
+
+        <!-- Ranks Tab -->
+        <div class="store-pane active" id="ranks-tab">
+            <div class="store-grid">
+                <!-- VIP Rank -->
+                <div class="rank-card rank-vip reveal">
+                    <div class="rank-icon"><i class="fas fa-star"></i></div>
+                    <div class="rank-title">VIP</div>
+                    <div class="rank-price">$5.00 <span>/ دائم</span></div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> لقب [VIP] مميز في الشات</li>
+                        <li><i class="fas fa-check"></i> كيت VIP أسبوعي</li>
+                        <li><i class="fas fa-check"></i> 3 بيوت إضافية (sethome)</li>
+                        <li><i class="fas fa-check"></i> الوصول إلى /hat</li>
+                        <li><i class="fas fa-check"></i> أولوية الدخول للسيرفر</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+                
+                <!-- MVP Rank -->
+                <div class="rank-card rank-mvp reveal delay-1">
+                    <div class="rank-icon"><i class="fas fa-gem"></i></div>
+                    <div class="rank-title">MVP</div>
+                    <div class="rank-price">$10.00 <span>/ دائم</span></div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> جميع مميزات رتبة VIP</li>
+                        <li><i class="fas fa-check"></i> لقب [MVP] مميز في الشات</li>
+                        <li><i class="fas fa-check"></i> كيت MVP كل 3 أيام</li>
+                        <li><i class="fas fa-check"></i> 5 بيوت إضافية (sethome)</li>
+                        <li><i class="fas fa-check"></i> الوصول إلى أمر /fly في السباون</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+                
+                <!-- Legend Rank -->
+                <div class="rank-card rank-legend reveal delay-2">
+                    <div class="rank-icon"><i class="fas fa-crown"></i></div>
+                    <div class="rank-title">LEGEND</div>
+                    <div class="rank-price">$20.00 <span>/ دائم</span></div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> جميع مميزات الرتب السابقة</li>
+                        <li><i class="fas fa-check"></i> لقب [LEGEND] ذهبي لامع</li>
+                        <li><i class="fas fa-check"></i> أمر /fly في أي مكان</li>
+                        <li><i class="fas fa-check"></i> أمر /heal و /feed</li>
+                        <li><i class="fas fa-check"></i> كتابة الشات بالألوان</li>
+                        <li><i class="fas fa-check"></i> كيت Legend يومي</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keys Tab -->
+        <div class="store-pane" id="keys-tab">
+            <div class="store-grid">
+                <div class="rank-card rank-mvp reveal">
+                    <div class="rank-icon"><i class="fas fa-key"></i></div>
+                    <div class="rank-title">مفتاح نادر</div>
+                    <div class="rank-price">$2.00 <span>/ x5</span></div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> يفتح صندوق الحظ النادر</li>
+                        <li><i class="fas fa-check"></i> فرصة لربح أدوات دايموند</li>
+                        <li><i class="fas fa-check"></i> فرصة لربح 50,000$</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+                
+                <div class="rank-card rank-legend reveal delay-1">
+                    <div class="rank-icon"><i class="fas fa-key"></i></div>
+                    <div class="rank-title">مفتاح أسطوري</div>
+                    <div class="rank-price">$5.00 <span>/ x3</span></div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> يفتح صندوق الحظ الأسطوري</li>
+                        <li><i class="fas fa-check"></i> فرصة لربح أدوات نذررايت مطورة</li>
+                        <li><i class="fas fa-check"></i> فرصة لربح رتبة VIP</li>
+                        <li><i class="fas fa-check"></i> فرصة لربح 250,000$</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Money Tab -->
+        <div class="store-pane" id="money-tab">
+            <div class="store-grid">
+                <div class="rank-card rank-mvp reveal">
+                    <div class="rank-icon"><i class="fas fa-coins"></i></div>
+                    <div class="rank-title">حزمة المبتدئ</div>
+                    <div class="rank-price">$3.00</div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> احصل على 100,000$ في اللعبة</li>
+                        <li><i class="fas fa-check"></i> استلام فوري في حسابك</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+                
+                <div class="rank-card rank-legend reveal delay-1">
+                    <div class="rank-icon"><i class="fas fa-sack-dollar"></i></div>
+                    <div class="rank-title">حزمة المليونير</div>
+                    <div class="rank-price">$15.00</div>
+                    <ul class="rank-features">
+                        <li><i class="fas fa-check"></i> احصل على 1,000,000$ في اللعبة</li>
+                        <li><i class="fas fa-check"></i> استلام فوري في حسابك</li>
+                        <li><i class="fas fa-check"></i> لقب [Rich] مؤقت لمدة شهر</li>
+                    </ul>
+                    <a href="https://discord.gg/C38HxpPD" target="_blank" class="buy-btn">شراء الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discord Ticket Notice -->
+        <div class="discord-ticket-notice reveal delay-2">
+            <i class="fab fa-discord"></i>
+            <h3>طريقة الدفع والاستلام</h3>
+            <p>لشراء أي باقة من المتجر، يرجى فتح تذكرة (Ticket) في سيرفر الديسكورد الخاص بنا واختيار قسم "الدعم المالي". سيقوم أحد الإداريين بمساعدتك في إتمام عملية الدفع وتفعيل الباقة لك مباشرة داخل اللعبة.</p>
+            <a href="https://discord.gg/C38HxpPD" target="_blank" class="btn-discord">فتح تذكرة في الديسكورد</a>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>MG20<span>Games</span></h3>
+                <p>وجهتك الأولى لتجربة ماين كرافت لا تُنسى. انضم إلى الآلاف من اللاعبين العرب اليوم!</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html#home">الرئيسية</a></li>
+                    <li><a href="index.html#about">عن السيرفر</a></li>
+                    <li><a href="index.html#info">القوانين والأوامر</a></li>
+                    <li><a href="index.html#social">تواصل معنا</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 - MG20 Games | تصميم وبرمجة بحب للمجتمع العربي</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Store Tabs Logic
+        document.querySelectorAll('.store-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and panes
+                document.querySelectorAll('.store-tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.store-pane').forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding pane
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Re-initialize reveal on tabs change to replay animations
+        document.querySelectorAll('.store-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setTimeout(() => {
+                    const reveals = document.querySelectorAll('.store-pane.active .reveal');
+                    reveals.forEach(r => {
+                        r.classList.remove('active');
+                        void r.offsetWidth; // trigger reflow
+                        r.classList.add('active');
+                    });
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>
